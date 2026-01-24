@@ -9,11 +9,12 @@ class KeywordSearch: ...
 def search_query(query: str) -> list:
     results: list[dict] = []
     query = _preprocess_text(query)
+    queries: list[str] = [x for x in query.split() if "" != x.strip()]
     animes: list[dict] = read_file(ANIME_DATASET_PATH)
     for anime in animes:
         eng_name: str = _preprocess_text(anime["English name"])
         for name in eng_name.split():
-            if query == name:
+            if name in queries:
                 results.append(anime)
                 break
     return results
